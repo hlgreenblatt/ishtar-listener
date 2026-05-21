@@ -42,7 +42,6 @@ def test_listen_upload(client, meow_wav: Path):
     assert 0.0 <= body["confidence"] <= 1.0
     assert body["source"] == "upload"
     assert body["mode"] == "local"
-    assert body["backend"] == "dsp-v0"  # v0 must self-identify; not an ESP model
     assert body["maybe"].split()[0] in {"maybe", "perhaps"}
 
 

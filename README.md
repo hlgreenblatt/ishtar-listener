@@ -7,6 +7,27 @@ animal said.
 This is **v0**. Classical DSP only (librosa + ffmpeg). No ML, no LLMs, no model
 downloads, no external API calls beyond optional media download with `yt-dlp`.
 
+## Inspiration and Attribution
+
+Ishtar Listener was inspired by the [Earth Species Project](https://earthspecies.org/)
+and its open bioacoustics work, especially
+[NatureLM-audio](https://huggingface.co/EarthSpeciesProject/NatureLM-audio).
+
+Earth Species Project’s work helped frame this project’s core discipline:
+listen carefully, surface uncertainty, and avoid pretending to speak for
+animals.
+
+**Ishtar Listener v0 does not yet run NatureLM-audio or other ESP models.**
+v0 uses local classical DSP only. The API contract is intentionally designed
+so a future ESP / NatureLM-audio adapter can satisfy the same `Analysis`
+schema. See `docs/attribution.md` for licensing notes.
+
+References:
+
+- Earth Species Project — <https://earthspecies.org/>
+- NatureLM-audio model card — <https://huggingface.co/EarthSpeciesProject/NatureLM-audio>
+- NatureLM-audio GitHub — <https://github.com/earthspecies/NatureLM-audio>
+
 ## Philosophy
 
 > Science → Stewardship → Delight.
@@ -101,9 +122,29 @@ binary audio is committed to the repo.
 
 ## Roadmap
 
-- **NatureLM-audio chain (Phase 2).** Audio → species ID + narrative behind the
-  same `Analysis` schema, with `mode="remote"`. The classical DSP pipeline stays
-  as a fallback when the remote chain is unavailable.
+### Phase 2: ESP / NatureLM-audio adapter
+
+Add NatureLM-audio as an optional backend behind `/api/listen`, preserving
+the v0 `Analysis` schema:
+
+```
+media → audio → ESP/NatureLM-audio analysis → structured Analysis
+```
+
+Any implementation must:
+
+- respect ESP model licenses,
+- preserve **“Observation, not translation,”**
+- expose uncertainty,
+- avoid endangered-species / location misuse,
+- clearly label which backend produced the result (the `backend` field on
+  `Analysis` exists for exactly this).
+
+The classical DSP pipeline stays as a fallback when the remote chain is
+unavailable, with its own backend tag (`dsp-v0`).
+
+### Other planned work
+
 - **Longitudinal pattern analysis.** Trend detection across a pet’s history,
   with honest noise floors. Alerts only when the margin justifies them.
 - **Hermes adapter.** Optional integration with the Hermes agent framework.

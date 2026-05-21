@@ -38,7 +38,13 @@ class Observation(BaseModel):
 
 
 class Analysis(BaseModel):
-    """User-facing analysis. The public contract."""
+    """User-facing analysis. The public contract.
+
+    The `backend` field identifies which engine produced this analysis.
+    v0 always reports `"dsp-v0"` (local classical DSP). A future Phase 2
+    adapter (e.g. NatureLM-audio from Earth Species Project) should set its
+    own tag, e.g. `"naturelm-audio-v1"`. See docs/attribution.md.
+    """
 
     clip_id: str
     pet_id: Optional[str] = None
@@ -50,6 +56,7 @@ class Analysis(BaseModel):
     mode: Literal["local", "remote"] = "local"
     source: Literal["upload", "url"]
     observation: Observation
+    backend: str = "dsp-v0"
 
 
 class PetProfile(BaseModel):

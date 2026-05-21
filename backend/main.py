@@ -110,6 +110,7 @@ def create_app() -> FastAPI:
                 mode="local",
                 source=source,
                 observation=obs,
+                backend="dsp-v0",
             )
             storage.save_clip(analysis, wav_path)
             if pet_id:

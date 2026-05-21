@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.python-version
+
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Env
+.env
+.env.local
+
+# Runtime data — do not commit user clips or pet records
+uploads/
+downloads/
+data/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Node (none, but guard against accidents)
+node_modules/
+
+# uv
+uv.lock

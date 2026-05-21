@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="a slightly asymmetric companion, doing her best">
+  <!-- placeholder: charming and imperfect on purpose.
+       a future contributor will replace this with real art. -->
+  <defs>
+    <radialGradient id="fur" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#f4e1cd"/>
+      <stop offset="100%" stop-color="#c89977"/>
+    </radialGradient>
+  </defs>
+
+  <!-- body, slightly off-center -->
+  <ellipse cx="122" cy="148" rx="78" ry="62" fill="url(#fur)" stroke="#6b432a" stroke-width="2"/>
+
+  <!-- head, slightly tilted -->
+  <g transform="rotate(-4 120 100)">
+    <ellipse cx="120" cy="100" rx="62" ry="56" fill="url(#fur)" stroke="#6b432a" stroke-width="2"/>
+
+    <!-- ears, asymmetric on purpose -->
+    <polygon points="70,58 90,30 100,68"   fill="#c89977" stroke="#6b432a" stroke-width="2"/>
+    <polygon points="170,60 154,28 142,68" fill="#c89977" stroke="#6b432a" stroke-width="2"/>
+
+    <!-- eyes, one slightly bigger -->
+    <ellipse cx="100" cy="100" rx="9"  ry="11" fill="#2a2a2a"/>
+    <ellipse cx="142" cy="102" rx="8"  ry="10" fill="#2a2a2a"/>
+    <circle cx="103" cy="97" r="2.5" fill="#ffffff"/>
+    <circle cx="145" cy="99" r="2"   fill="#ffffff"/>
+
+    <!-- snout -->
+    <ellipse cx="120" cy="124" rx="14" ry="9" fill="#e7c5a4" stroke="#6b432a" stroke-width="1.5"/>
+    <path d="M120 120 Q120 130 116 132 M120 120 Q120 130 124 132" fill="none" stroke="#6b432a" stroke-width="1.5" stroke-linecap="round"/>
+
+    <!-- whiskers -->
+    <g stroke="#6b432a" stroke-width="1" stroke-linecap="round">
+      <line x1="80"  y1="124" x2="100" y2="126"/>
+      <line x1="78"  y1="130" x2="100" y2="130"/>
+      <line x1="160" y1="125" x2="140" y2="126"/>
+      <line x1="162" y1="131" x2="140" y2="130"/>
+    </g>
+  </g>
+
+  <!-- paws -->
+  <ellipse cx="86"  cy="200" rx="14" ry="9" fill="#c89977" stroke="#6b432a" stroke-width="2"/>
+  <ellipse cx="156" cy="202" rx="14" ry="9" fill="#c89977" stroke="#6b432a" stroke-width="2"/>
+</svg>

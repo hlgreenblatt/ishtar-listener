@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ishtar Listener</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body data-state="idle">
+    <header>
+      <h1>Ishtar Listener</h1>
+      <p class="tagline">Observation, not translation.</p>
+    </header>
+
+    <main>
+      <section class="companion-wrap" aria-label="companion">
+        <object id="companion" data="/assets/companion.svg" type="image/svg+xml"></object>
+        <p id="companion-caption">listening room is quiet</p>
+      </section>
+
+      <section class="intake" aria-label="submit a clip">
+        <div class="tabs">
+          <button class="tab active" data-mode="upload" type="button">Upload</button>
+          <button class="tab" data-mode="url" type="button">Paste URL</button>
+        </div>
+
+        <form id="upload-form" class="intake-form active" autocomplete="off">
+          <label class="drop-zone" for="file-input">
+            <input id="file-input" name="file" type="file" accept="audio/*,video/*" />
+            <span>Drag a clip here, or click to pick one</span>
+            <small id="file-name"></small>
+          </label>
+          <button type="submit" class="primary">Analyze this</button>
+        </form>
+
+        <form id="url-form" class="intake-form" autocomplete="off">
+          <input id="url-input" name="url" type="url" placeholder="https://… (YouTube or direct media)" required />
+          <button type="submit" class="primary">Analyze this</button>
+        </form>
+
+        <p id="intake-error" class="error" hidden></p>
+      </section>
+
+      <section id="result" class="result" hidden>
+        <h2>What she heard</h2>
+        <p id="observed" class="observed"></p>
+        <div class="row">
+          <span class="label">pattern</span>
+          <span id="pattern" class="value"></span>
+        </div>
+        <div class="row">
+          <span class="label">confidence</span>
+          <div class="bar"><div id="conf-fill" class="bar-fill"></div></div>
+          <span id="conf-num"></span>
+        </div>
+        <p id="maybe" class="maybe"></p>
+
+        <details>
+          <summary>raw observation</summary>
+          <pre id="raw-obs"></pre>
+        </details>
+
+        <div id="claim-block" class="claim">
+          <p>Want to track this for a pet?</p>
+          <div class="claim-row">
+            <select id="pet-select"><option value="">— choose a pet —</option></select>
+            <button id="claim-btn" type="button">Save to history</button>
+            <button id="new-pet-btn" type="button">+ new pet</button>
+          </div>
+          <form id="new-pet-form" hidden>
+            <input id="new-pet-name" placeholder="name" required />
+            <input id="new-pet-species" placeholder="species (cat / dog / …)" />
+            <button type="submit">Create</button>
+            <button type="button" id="cancel-new-pet">Cancel</button>
+          </form>
+          <p id="claim-status" class="status"></p>
+        </div>
+      </section>
+
+      <section id="pets-section" class="pets">
+        <h2>Pets</h2>
+        <ul id="pets-list"></ul>
+
+        <div id="pet-history" hidden>
+          <h3 id="pet-history-title"></h3>
+          <p id="pet-history-summary" class="status"></p>
+          <ol id="pet-history-clips"></ol>
+          <button type="button" id="close-history">Close</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Ishtar Listener is v0 — classical DSP, no ML. Confidence and the
+        “maybe” line are invitations, not verdicts.
+      </p>
+    </footer>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

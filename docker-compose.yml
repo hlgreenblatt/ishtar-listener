@@ -1,0 +1,16 @@
+services:
+  ishtar:
+    build: .
+    image: ishtar-listener:0.1.0
+    container_name: ishtar-listener
+    env_file:
+      - .env
+    environment:
+      ISHTAR_DATA_DIR: /app/data
+      ISHTAR_DOWNLOAD_DIR: /app/downloads
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./uploads:/app/data
+      - ./downloads:/app/downloads
+    restart: unless-stopped

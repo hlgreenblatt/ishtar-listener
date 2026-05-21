@@ -117,8 +117,9 @@ shows what changed.
 pytest backend/tests
 ```
 
-The test suite synthesizes its own fixtures with `numpy` + `soundfile`, so no
-binary audio is committed to the repo.
+The two fixture WAVs are tiny (~30 KB) and byte-stable, so they’re committed
+for reproducibility. `conftest.py` will regenerate them with `numpy` +
+`soundfile` if they’re ever missing.
 
 ## Roadmap
 
